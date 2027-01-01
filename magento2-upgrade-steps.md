@@ -64,6 +64,12 @@ docker compose up -d
 
 Update the Magento version and compatible dependencies in `composer.json`.
 
+Run the following command to update the root Composer configuration for Magento 2.4.9 without updating or installing dependencies.
+
+```bash
+composer require-commerce magento/product-community-edition 2.4.9 --no-update
+```
+
 ## 7. Run Composer Update
 
 Update dependencies and generate the new `composer.lock` file.
