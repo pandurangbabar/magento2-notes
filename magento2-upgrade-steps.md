@@ -1,6 +1,16 @@
 # Magento 2 Upgrade
 
-## 1. Take Database Backup
+## 1. List Installed Patches
+
+List all currently applied Adobe Quality Patches.
+
+### Commands
+
+```bash
+vendor/bin/magento-patches status | grep Applied
+```
+
+## 2. Take Database Backup
 
 Take a full database backup before starting the upgrade.
 
@@ -10,7 +20,7 @@ Take a full database backup before starting the upgrade.
 mysqldump -u magento -p magento > database-backup.sql
 ```
 
-## 2. Take Code Backup
+## 3. Take Code Backup
 
 Take a backup of the Magento codebase.
 
@@ -20,16 +30,6 @@ Include the following:
 - `composer.lock`
 - Custom modules
 - Configuration files
-
-## 3. List Installed Patches
-
-List all applied Adobe Quality Patches and isolated security patches.
-
-### Commands
-
-```bash
-vendor/bin/magento-patches status | grep Applied
-```
 
 ## 4. Check Current Environment
 
@@ -74,7 +74,7 @@ Update dependencies and generate the new `composer.lock` file.
 composer update
 ```
 
-## 8. Review Installed Patches
+## 8. Apply Patches
 
 Check the compatibility of previously installed patches with the target Magento version.
 
